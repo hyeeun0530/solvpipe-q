@@ -1,0 +1,40 @@
+{
+  "n_segments": 240,
+  "failure_rate": 0.1917,
+  "max_vqe_err_eV": 2.07351913417142e-11,
+  "models": {
+    "Classical Logistic (Macro Only)": {
+      "roc_auc": 0.8051,
+      "pr_auc": 0.5186
+    },
+    "Hybrid Logistic (Macro + 3-Qubit PCA)": {
+      "roc_auc": 0.8509,
+      "pr_auc": 0.5053
+    },
+    "Classical GBDT (Macro Only)": {
+      "roc_auc": 0.8051,
+      "pr_auc": 0.505
+    },
+    "Hybrid GBDT (Macro + 3-Qubit PCA)": {
+      "roc_auc": 0.841,
+      "pr_auc": 0.4795
+    }
+  },
+  "x80_fleet_risk_pct": {
+    "Bare X80 Steel (x_Se=0)": [
+      46.3,
+      71.7,
+      77.6
+    ],
+    "0.7nm AmorphSkin Se1 (x_Se=1)": [
+      1.7,
+      0.9,
+      0.9
+    ],
+    "Se1 + OCH2 Inhibitor": [
+      1.6,
+      0.9,
+      0.9
+    ]
+  }
+}

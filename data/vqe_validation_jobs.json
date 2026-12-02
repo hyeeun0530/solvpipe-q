@@ -1,0 +1,54 @@
+{
+  "device_id": "ionq:ionq:sim:simulator",
+  "shots": 200,
+  "points": {
+    "Bare_Wet": {
+      "x_se": 0.0,
+      "exact_E0": -2.30536,
+      "vqe_E0": -2.30536,
+      "raw_noisy_E0": -2.11234,
+      "mitigated_E0": -2.23217,
+      "ionq_jobs": {
+        "Z": "ionq:ionq:sim:simulator-7d9a-qjob-6b101491cfa2bca91200d151",
+        "X": "ionq:ionq:sim:simulator-7d9a-qjob-6b101492cfa2bca91200d154",
+        "Y": "ionq:ionq:sim:simulator-7d9a-qjob-6b101493cfa2bca91200d15b"
+      }
+    },
+    "Se05_Wet": {
+      "x_se": 0.5,
+      "exact_E0": -1.70529,
+      "vqe_E0": -1.70529,
+      "raw_noisy_E0": -1.47193,
+      "mitigated_E0": -1.61526,
+      "ionq_jobs": {
+        "Z": "ionq:ionq:sim:simulator-7d9a-qjob-6b101496cfa2bca91200d162",
+        "X": "ionq:ionq:sim:simulator-7d9a-qjob-6b101496cfa2bca91200d166",
+        "Y": "ionq:ionq:sim:simulator-7d9a-qjob-6b101497cfa2bca91200d169"
+      }
+    },
+    "Se1_Wet": {
+      "x_se": 1.0,
+      "exact_E0": -1.83309,
+      "vqe_E0": -1.83309,
+      "raw_noisy_E0": -1.61802,
+      "mitigated_E0": -1.78988,
+      "ionq_jobs": {
+        "Z": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149acfa2bca91200d175",
+        "X": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149acfa2bca91200d178",
+        "Y": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149bcfa2bca91200d17c"
+      }
+    },
+    "Se2_Wet": {
+      "x_se": 2.0,
+      "exact_E0": -1.72579,
+      "vqe_E0": -1.72579,
+      "raw_noisy_E0": -1.51782,
+      "mitigated_E0": -1.65143,
+      "ionq_jobs": {
+        "Z": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149ecfa2bca91200d184",
+        "X": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149ecfa2bca91200d187",
+        "Y": "ionq:ionq:sim:simulator-7d9a-qjob-6b10149fcfa2bca91200d18b"
+      }
+    }
+  }
+}
