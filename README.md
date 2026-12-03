@@ -1,4 +1,4 @@
-# AmorphSkin-Q
+# SolvPipe-Q
 
 A 3-qubit model of a PtNi-Se_x amorphous-shell liner, used as a hydrogen-recombination catalyst on the inner wall of steel H2 pipelines, coupled to a synthetic failure-risk benchmark.
 
