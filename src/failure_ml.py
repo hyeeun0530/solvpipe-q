@@ -11,14 +11,14 @@ What this shows / does not show:
   * No PHMSA / field data is used here.
 
 Literature built into the synthetic generator (keys refer to src/literature.py):
-  * Grades/SMYS: API 5L X52/X65/X70/X80 = 359/448/483/552 MPa (api5l).
+  * Grades/SMYS: API 5L 46th ed. X52/X65/X70/X80 = 360/450/485/555 MPa (api5l).
   * Hoop stress: Barlow, sigma = P D / (2 t), the basis of 49 CFR 192.105 (cfr192_105).
   * Gas-phase H: Abel-Noble fugacity of the H2 partial pressure; fatigue crack growth scales with
-    (f/f_ref)^1/2, f_ref at 106 MPa (harris2025; sanmarchi_fugacity).
-  * Strength: H-assisted cracking thresholds fall with yield strength (harris2025; callister_mse10).
-  * H2S: recombination poison that raises permeation in X80 (callister_mse10; findley2015; zhou2020_x80).
-  * Inhibitor: Langmuir coverage capped at 97% efficiency (ma2024_inhib).
-  * Wet gas: condensed water film -> eps_r via eps_from_dew_margin (ramlan2024_tlc).
+    (f/f_ref)^1/2, f_ref at 106 MPa (harris2025; sanmarchi2007).
+  * Strength: H-assisted cracking thresholds fall with yield strength (harris2025; callister2018).
+  * H2S: recombination poison that raises permeation in X80 (callister2018; findley2015; zhou2020).
+  * Inhibitor: Langmuir coverage capped at 97% efficiency (ma2024).
+  * Wet gas: condensed water film -> eps_r via eps_from_dew_margin (ramlan2024).
 """
 from __future__ import annotations
 import json

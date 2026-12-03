@@ -160,7 +160,7 @@ def run_offline_mitigation(shots: int = 200) -> dict:
     }
     xs, e_ex, e_raw, e_mit = [], [], [], []
     for name, x_se in points:
-        op = build_amorphskin_hamiltonian(x_se=x_se, eps_r=78.4)
+        op = build_amorphskin_hamiltonian(x_se=x_se, eps_r=val("EPS_WATER"))
         e_vqe, theta = solve_local_vqe(op)
         exact = exact_observables(op)
         ansatz = build_real_ansatz(theta)

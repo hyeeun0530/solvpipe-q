@@ -15,12 +15,12 @@ Steel side
   * H2S and other "poisons" retard H2 formation and lengthen H* residence time, accelerating
     embrittlement (Callister, Ch. 17; Findley 2015). The liner is the opposite: an anti-poison.
     theta_h2s therefore reduces the recombination coupling J.
-  * Trapped H lowers lattice cohesion (Troiano/Oriani decohesion, Lippold 2014, Sec. 5.2).
+  * Trapped H lowers lattice cohesion (Troiano/Oriani decohesion, Lippold 2015, Sec. 5.2).
     The trap energy is taken from measured binding energies (Laureys 2020, Findley 2015);
     default = dislocation core, 58 kJ/mol, since X80 hydrogen damage is attributed to
     dislocation trapping (Liu 2023).
   * H chemical potential from gas: Sieverts' law (C_H ~ p^1/2, Callister Eq. 5.16a) with
-    Abel-Noble fugacity f = p exp(bp/RT), b = 15.84 cm^3/mol (San Marchi & Somerday):
+    Abel-Noble fugacity f = p exp(bp/RT), b = 15.84 cm^3/mol (San Marchi et al. 2007):
         mu_gas = (1/2) k_B T ln(f / 1 bar)
   * Optional cathodic-protection overpotential: computational hydrogen electrode,
     mu_H shifts by +e*eta (Norskov 2004). CP can initiate hydrogen embrittlement (Callister, Ch. 17).
@@ -42,24 +42,25 @@ import os
 import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 from src.literature import K_B_EV, R_GAS, trap_energy_ev, val
+EPS_W = val("EPS_WATER")  # 78.54, Gmehling 2019 Table 7.2
 
 
 # ------------------------------------------------------------------ environment helpers
 def solvation_factor(eps_r: float) -> float:
-    """Born-type screening 1 - 1/eps_r: 0 (dry, eps=1) -> 0.987 (water, eps=78.4)."""
+    """Born-type screening 1 - 1/eps_r: 0 (dry, eps=1) -> 0.987 (water, eps=78.54)."""
     return 1.0 - (1.0 / max(eps_r, 1.0))
 
 
 def eps_from_dew_margin(dew_margin: float) -> float:
     """Single source of truth: water dew-point margin (0..1) -> effective eps_r of the surface film.
-    Endpoints: dry gas eps=1, condensed water film eps=78.4 (Gmehling Table 7.2: 78.54 at 25 C).
+    Endpoints: dry gas eps=1, condensed water film eps=78.54 (Gmehling 2019, Table 7.2, 298.15 K).
     Wet-gas pipelines corrode under condensed water films (Ramlan 2024); the sigmoid is a model choice."""
     eps_w = val("EPS_WATER")
     return float(1.0 + (eps_w - 1.0) / (1.0 + np.exp(-14.0 * (dew_margin - 0.50))))
 
 
 def h2_fugacity_bar(p_h2_bar: float, temp_k: float | None = None) -> float:
-    """Abel-Noble fugacity f = p exp(b p / RT) (San Marchi & Somerday; b = 15.84 cm^3/mol)."""
+    """Abel-Noble fugacity f = p exp(b p / RT) (San Marchi et al. 2007; b = 15.84 cm^3/mol)."""
     t = temp_k or val("T_SERVICE")
     p_pa = max(p_h2_bar, 1e-9) * 1e5
     return float(p_h2_bar * np.exp(val("ABEL_NOBLE_B") * p_pa / (R_GAS * t)))
@@ -100,13 +101,13 @@ def surface_dg_h(phi: float, theta_co: float = 0.0) -> float:
 
 
 # ------------------------------------------------------------------ Hamiltonian
-def build_amorphskin_hamiltonian(x_se: float = 1.0, eps_r: float = 78.4, p_h2_bar: float = 20.0,
+def build_amorphskin_hamiltonian(x_se: float = 1.0, eps_r: float = EPS_W, p_h2_bar: float = 20.0,
                                  theta_co: float = 0.15, theta_mod: float = 0.0, theta_h2s: float = 0.0,
                                  trap_type: str = "dislocation_core", cp_overpotential_v: float = 0.0,
                                  temp_k: float | None = None) -> SparsePauliOp:
     """
     x_se               Se/Pt ratio of the liner (0 = PtNi reference energetics, no amorphous shell)
-    eps_r              effective permittivity of the surface film (1 dry ... 78.4 liquid water)
+    eps_r              effective permittivity of the surface film (1 dry ... 78.54 liquid water)
     p_h2_bar           H2 partial pressure (bar) -> Sieverts/Abel-Noble chemical potential
     theta_co           CO coverage on the liner (site blocking)
     theta_mod          inhibitor coverage on steel (Langmuir; max efficiency 0.97, Ma 2024)
@@ -167,20 +168,20 @@ if __name__ == "__main__":
     write_provenance()
 
     x_grid = np.linspace(0.0, 2.0, 41)
-    p_wet = [exact_observables(build_amorphskin_hamiltonian(x, eps_r=78.4))["P_ingress"] for x in x_grid]
+    p_wet = [exact_observables(build_amorphskin_hamiltonian(x, eps_r=EPS_W))["P_ingress"] for x in x_grid]
     p_dry = [exact_observables(build_amorphskin_hamiltonian(x, eps_r=1.0))["P_ingress"] for x in x_grid]
-    p_sour = [exact_observables(build_amorphskin_hamiltonian(x, eps_r=78.4, theta_h2s=0.5))["P_ingress"] for x in x_grid]
+    p_sour = [exact_observables(build_amorphskin_hamiltonian(x, eps_r=EPS_W, theta_h2s=0.5))["P_ingress"] for x in x_grid]
     prf_wet = [p_wet[0] / max(p, 1e-4) for p in p_wet]
 
     fig, (ax1, ax3) = plt.subplots(1, 2, figsize=(13.0, 4.6), gridspec_kw={"width_ratios": [1.35, 1]})
     ax2 = ax1.twinx()
-    ax1.plot(x_grid, p_wet, color="#d95f02", lw=2.2, label="Trap occupancy, wet film (eps=78.4)")
+    ax1.plot(x_grid, p_wet, color="#d95f02", lw=2.2, label="Trap occupancy, wet film (eps=78.54)")
     ax1.plot(x_grid, p_sour, color="#a6761d", lw=1.6, ls="-.", label="Wet + H2S poison (theta=0.5)")
     ax1.plot(x_grid, p_dry, color="#7570b3", lw=1.8, ls="--", label="Dry H2 (Sieverts only)")
     ax2.plot(x_grid, prf_wet, color="#1b9e77", lw=2.2, label="Permeation reduction factor (wet)")
     print("Point  | shell(nm) | E0 (eV)  | P_ingress | C_tafel")
     for tag, x_pt in [("x=0", 0.0), ("Se0.5", 0.5), ("Se1", 1.0), ("Se2", 2.0)]:
-        obs = exact_observables(build_amorphskin_hamiltonian(x_pt, eps_r=78.4))
+        obs = exact_observables(build_amorphskin_hamiltonian(x_pt, eps_r=EPS_W))
         print(f"{tag:6s} | {shell_thickness_nm(x_pt):9.2f} | {obs['E0']:+.4f} | {obs['P_ingress']:.4f}    | {obs['C_tafel']:+.3f}")
         ax1.scatter([x_pt], [obs["P_ingress"]], color="#d95f02", zorder=5)
     ax1.set_xlabel("Se/Pt ratio x of PtNi-Se_x liner")

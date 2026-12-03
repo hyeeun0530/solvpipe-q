@@ -1,51 +1,51 @@
-key,value,unit,kind,source,note,url
-DG_H_PTNI,-0.35,eV,reported,zeng2026,Delta G_H* on Pt sites of PtNi (Fig. 6h),https://doi.org/10.1021/acsnano.6c05450
-DG_H_PTNISE,-0.04,eV,reported,zeng2026,Delta G_H* on Pt sites of amorphous PtNiSe (Fig. 6h),https://doi.org/10.1021/acsnano.6c05450
-EA_H2O_PTNI,0.5,eV,reported,zeng2026,water-dissociation barrier on PtNi (Fig. 6i),https://doi.org/10.1021/acsnano.6c05450
-EA_H2O_PTNISE,0.26,eV,reported,zeng2026,water-dissociation barrier on PtNi-Se (Fig. 6i),https://doi.org/10.1021/acsnano.6c05450
-EA_H2O_PT,0.62,eV,reported,zeng2026,water-dissociation barrier on Pt (Fig. 6i),https://doi.org/10.1021/acsnano.6c05450
-D_BAND_PTNI,-2.412,eV,reported,zeng2026,"d-band centre, PtNi (Fig. 6g)",https://doi.org/10.1021/acsnano.6c05450
-D_BAND_PTNISE,-2.534,eV,reported,zeng2026,"d-band centre, PtNi-Se shell (Fig. 6g)",https://doi.org/10.1021/acsnano.6c05450
-TAFEL_SLOPE_PH14,30.0,mV/dec,reported,zeng2026,Tafel-step (H*+H*->H2) limited at pH 14,https://doi.org/10.1021/acsnano.6c05450
-SHELL_NM_SE05,0.4,nm,reported,zeng2026,"amorphous shell thickness, PtNi-Se0.5 (Fig. 4f,g)",https://doi.org/10.1021/acsnano.6c05450
-SHELL_NM_SE1,0.7,nm,reported,zeng2026,"amorphous shell thickness, PtNi-Se1 (Fig. 4k-n)",https://doi.org/10.1021/acsnano.6c05450
-CO_WEAKER_MIN,0.72,eV,reported,zeng2026,"CO* adsorption weaker on PtNi-Se (lower bound, Fig. 8)",https://doi.org/10.1021/acsnano.6c05450
-CO_WEAKER_MAX,1.14,eV,reported,zeng2026,"CO* adsorption weaker on PtNi-Se (upper bound, Fig. 8)",https://doi.org/10.1021/acsnano.6c05450
-CN_PTPT,8.2,-,reported,zeng2026,EXAFS Pt-Pt coordination number (Pt foil = 12),https://doi.org/10.1021/acsnano.6c05450
-U_NI_DFT,6.4,eV,reported,zeng2026,Hubbard U for Ni in their PBE+U baseline (Methods),https://doi.org/10.1021/acsnano.6c05450
-DURABILITY_LOSS,0.06,fraction,reported,zeng2026,"activity loss after 1000 h at 400 mA/cm2, pH 14 and 0",https://doi.org/10.1021/acsnano.6c05450
-DG_H_SHIFT_SE1,0.31,eV,derived,zeng2026,DG_H_PTNISE - DG_H_PTNI = -0.04 - (-0.35),https://doi.org/10.1021/acsnano.6c05450
-D_BAND_SHIFT,-0.122,eV,derived,zeng2026,D_BAND_PTNISE - D_BAND_PTNI,https://doi.org/10.1021/acsnano.6c05450
-H2O_BARRIER_REDUCTION,0.48,fraction,derived,zeng2026,(EA_PTNI - EA_PTNISE)/EA_PTNI = (0.50-0.26)/0.50,https://doi.org/10.1021/acsnano.6c05450
-EB_DISLOC_STRAIN,0.3005648546406177,eV,reported,laureys2020,"29 kJ/mol, H at dislocation elastic-strain field (review, refs 30,31)",https://doi.org/10.1080/02670836.2020.1783618
-EB_VACANCY_LOW,0.3109291599730528,eV,reported,laureys2020,"vacancy, lower bound 30 kJ/mol",https://doi.org/10.1080/02670836.2020.1783618
-EB_VACANCY_HIGH,0.6218583199461056,eV,reported,laureys2020,"vacancy, upper bound 60 kJ/mol",https://doi.org/10.1080/02670836.2020.1783618
-EB_DISLOC_CORE,0.6011297092812354,eV,reported,laureys2020,"58 kJ/mol, dislocation core (refs 32,33)",https://doi.org/10.1080/02670836.2020.1783618
-EB_VOID,0.7980515105975022,eV,reported,laureys2020,"77 kJ/mol, voids and internal surfaces",https://doi.org/10.1080/02670836.2020.1783618
-EB_TIC_INCOHERENT,0.9846090065813339,eV,reported,findley2015,~95 kJ/mol incoherent TiC (irreversible),https://doi.org/10.1080/02670836.2015.1121017
-EB_IRREVERSIBLE_CUT,0.6218583199461056,eV,reported,findley2015,traps above ~60 kJ/mol generally treated as irreversible,https://doi.org/10.1080/02670836.2015.1121017
-D_H_X80_LOWV,1.54e-06,cm2/s,reported,cheng2023_x80,"H diffusion coefficient, X80 with 0.03 wt% V",https://openurl.ebsco.com/contentitem/lgd:163741553?sid=ebsco:plink:pplx
-D_H_X80_HIGHV,9.97e-07,cm2/s,reported,cheng2023_x80,"H diffusion coefficient, X80 with 0.14 wt% V (more traps)",https://openurl.ebsco.com/contentitem/lgd:163741553?sid=ebsco:plink:pplx
-ABEL_NOBLE_B,1.584e-05,m3/mol,reported,sanmarchi_fugacity,"H2 co-volume, valid T>223 K, P<200 MPa",https://www.osti.gov/servlets/purl/1145508
-F_REF_MPA,106.0,MPa,reported,harris2025,reference pressure for (f/f_ref)^1/2 fatigue master curve,https://doi.org/10.1177/09506608251338698
-SIEVERTS_EXPONENT,0.5,-,reported,callister_sieverts,C_H proportional to p_H2^(1/2) (Eq. 5.16a),https://cashmere.io/v/Lg8goAWXg
-T_SERVICE,298.15,K,model_estimate,gmehling_eps,ambient pipeline temperature assumed,https://cashmere.io/v/MrQkn6Xf4
-EPS_WATER,78.4,-,reported,gmehling_eps,water relative permittivity at 25 C (78.54 in Table 7.2),https://cashmere.io/v/MrQkn6Xf4
-SMYS_X52,359.0,MPa,standard,api5l,API 5L X52,https://www.gaslinepipe.com/api-5l-line-pipe-steel-grades-psl1-vs-psl2-specs-explained/
-SMYS_X65,448.0,MPa,standard,api5l,API 5L X65,https://www.gaslinepipe.com/api-5l-line-pipe-steel-grades-psl1-vs-psl2-specs-explained/
-SMYS_X70,483.0,MPa,standard,api5l,API 5L X70,https://www.gaslinepipe.com/api-5l-line-pipe-steel-grades-psl1-vs-psl2-specs-explained/
-SMYS_X80,552.0,MPa,standard,api5l,API 5L X80,https://www.gaslinepipe.com/api-5l-line-pipe-steel-grades-psl1-vs-psl2-specs-explained/
-PIPE_OD_MM,457.0,mm,model_estimate,cfr192_105,NPS 18 outside diameter used in Barlow hoop stress,https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-C/section-192.105
-YS_SUBCRIT_ONSET,586.0,MPa,reported,harris2025,Loginow & Phelps: subcritical cracking in H2 seen for yield strength > 586 MPa,https://doi.org/10.1177/09506608251338698
-INHIB_MAX_EFF,0.97,fraction,reported,ma2024_inhib,"max inhibition efficiency at 500 mg/L ionic-liquid inhibitor, X80 in CO2",https://openurl.ebsco.com/contentitem/lgd:179968058?sid=ebsco:plink:pplx
-MU_WET_COEFF,0.24,eV,model_estimate,callister_mse10,extra H chemical potential from water reduction in a condensed film,https://cashmere.io/v/ztNKdrQcy
-TRAP_SOLV_COEFF,0.3,eV,model_estimate,laureys2020,trap stabilisation by wet charging,https://doi.org/10.1080/02670836.2020.1783618
-LINER_TRAP_COUPLING,1.42,eV,model_estimate,zeng2026,"shell raises the energy of the steel-side site (proton-permeable, not a wall)",https://doi.org/10.1021/acsnano.6c05450
-J_TAFEL_BASE,0.08,eV,model_estimate,zeng2026,recombination coupling without Se shell,https://doi.org/10.1021/acsnano.6c05450
-J_TAFEL_SE,0.48,eV,model_estimate,zeng2026,added recombination coupling at volcano peak,https://doi.org/10.1021/acsnano.6c05450
-T_INGRESS,0.26,eV,model_estimate,wan2025_fes,surface->trap hopping amplitude,https://openurl.ebsco.com/contentitem/lgd:187637837?sid=ebsco:plink:pplx
-T_INGRESS_SHELL_BLOCK,0.72,fraction,model_estimate,wan2025_fes,fractional hopping suppression by the shell (surface films lower permeation),https://openurl.ebsco.com/contentitem/lgd:187637837?sid=ebsco:plink:pplx
-CO_POISON_DG,0.42,eV,model_estimate,zeng2026,H* destabilisation per unit CO coverage,https://doi.org/10.1021/acsnano.6c05450
-CO_SHELL_RELIEF,0.75,fraction,model_estimate,zeng2026,fraction of CO poisoning removed at volcano peak (CO* 0.72-1.14 eV weaker),https://doi.org/10.1021/acsnano.6c05450
-H2S_K_PPM,10.0,ppm,model_estimate,callister_mse10,half-coverage H2S level for recombination poisoning,https://cashmere.io/v/ztNKdrQcy
-INHIB_K_MGL,100.0,mg/L,model_estimate,ma2024_inhib,Langmuir half-coverage inhibitor dose,https://openurl.ebsco.com/contentitem/lgd:179968058?sid=ebsco:plink:pplx
+key,value,unit,kind,source,source_role,note,url
+DG_H_PTNI,-0.35,eV,reported,zeng2026,value,ΔG_H* on Pt sites of PtNi (Fig. 6h),https://doi.org/10.1021/acsnano.6c05450
+DG_H_PTNISE,-0.04,eV,reported,zeng2026,value,ΔG_H* on Pt sites of amorphous PtNiSe (Fig. 6h),https://doi.org/10.1021/acsnano.6c05450
+EA_H2O_PTNI,0.5,eV,reported,zeng2026,value,H2O-dissociation barrier on PtNi (Fig. 6i),https://doi.org/10.1021/acsnano.6c05450
+EA_H2O_PTNISE,0.26,eV,reported,zeng2026,value,H2O-dissociation barrier on PtNi-Se (Fig. 6i); H2O adsorbs mainly on Ni sites,https://doi.org/10.1021/acsnano.6c05450
+EA_H2O_PT,0.62,eV,reported,zeng2026,value,H2O-dissociation barrier on Pt (Fig. 6i),https://doi.org/10.1021/acsnano.6c05450
+D_BAND_PTNI,-2.412,eV,reported,zeng2026,value,"d-band centre, PtNi (Fig. 6g)",https://doi.org/10.1021/acsnano.6c05450
+D_BAND_PTNISE,-2.534,eV,reported,zeng2026,value,"d-band centre, PtNi-Se shell (Fig. 6g)",https://doi.org/10.1021/acsnano.6c05450
+TAFEL_SLOPE_PH14,30.0,mV/dec,reported,zeng2026,value,"PtNi-Se1 Tafel slope at pH 14, Tafel-step limited (Fig. 5b)",https://doi.org/10.1021/acsnano.6c05450
+SHELL_NM_SE05,0.4,nm,reported,zeng2026,value,"amorphous shell thickness, PtNi-Se0.5 (Fig. 4f,g)",https://doi.org/10.1021/acsnano.6c05450
+SHELL_NM_SE1,0.7,nm,reported,zeng2026,value,"amorphous shell thickness, PtNi-Se1 (Fig. 4k-n)",https://doi.org/10.1021/acsnano.6c05450
+CO_WEAKER_MIN,0.72,eV,reported,zeng2026,value,"CO* adsorption energy lower than on Pt(111)/PtNi, lower bound (Fig. 8f)",https://doi.org/10.1021/acsnano.6c05450
+CO_WEAKER_MAX,1.14,eV,reported,zeng2026,value,"CO* adsorption energy lower than on Pt(111)/PtNi, upper bound (Fig. 8f)",https://doi.org/10.1021/acsnano.6c05450
+CN_PTPT,8.2,-,reported,zeng2026,value,"EXAFS Pt-Pt coordination number, PtNi-Se1 (Pt foil = 12)",https://doi.org/10.1021/acsnano.6c05450
+U_NI_DFT,6.4,eV,reported,zeng2026,value,Hubbard U for Ni in their PBE+U calculations (Methods),https://doi.org/10.1021/acsnano.6c05450
+DURABILITY_LOSS,0.06,fraction,reported,zeng2026,value,"activity loss after 1000 h at 400 mA/cm2, pH 14 and 0 (Abstract; Fig. 5g)",https://doi.org/10.1021/acsnano.6c05450
+DG_H_SHIFT_SE1,0.31,eV,derived,zeng2026,value,DG_H_PTNISE - DG_H_PTNI = -0.04 - (-0.35),https://doi.org/10.1021/acsnano.6c05450
+D_BAND_SHIFT,-0.122,eV,derived,zeng2026,value,D_BAND_PTNISE - D_BAND_PTNI = -2.534 - (-2.412),https://doi.org/10.1021/acsnano.6c05450
+H2O_BARRIER_REDUCTION,0.48,fraction,derived,zeng2026,value,(EA_PTNI - EA_PTNISE)/EA_PTNI = (0.50-0.26)/0.50,https://doi.org/10.1021/acsnano.6c05450
+EB_DISLOC_STRAIN,0.3005648546406177,eV,reported,laureys2020,value,"29 kJ/mol, dislocation elastic-strain field (Laureys refs 30,31: Tien 1976; Castaño-Rivera 2012)",https://doi.org/10.1080/02670836.2020.1783618
+EB_VACANCY_LOW,0.3109291599730528,eV,reported,laureys2020,value,"vacancy, 30 kJ/mol lower bound of the ab initio 30-60 kJ/mol range (refs 27,28)",https://doi.org/10.1080/02670836.2020.1783618
+EB_VACANCY_HIGH,0.6218583199461056,eV,reported,laureys2020,value,"vacancy, 60 kJ/mol upper bound of the ab initio 30-60 kJ/mol range (refs 27,28)",https://doi.org/10.1080/02670836.2020.1783618
+EB_DISLOC_CORE,0.6011297092812354,eV,reported,laureys2020,value,"58 kJ/mol, dislocation core (Laureys refs 32,33: Hirth 1980; Gibala & Kumnick 1984)",https://doi.org/10.1080/02670836.2020.1783618
+EB_VOID,0.7980515105975022,eV,reported,laureys2020,value,"77 kJ/mol, voids and surfaces, ab initio (Laureys ref 29: Picraux 1981); TDS activation energies for microvoids are lower (35.2 kJ/mol, Choo & Lee; 29.1 kJ/mol, Findley Table 1)",https://doi.org/10.1080/02670836.2020.1783618
+EB_TIC_INCOHERENT,0.9846090065813339,eV,reported,findley2015,value,~95 kJ/mol incoherent TiC (irreversible); Findley notes the entry barrier may prevent room-temperature trapping,https://doi.org/10.1080/02670836.2015.1121017
+EB_IRREVERSIBLE_CUT,0.6218583199461056,eV,reported,findley2015,value,traps > 60 kJ/mol treated as irreversible (Findley: 'somewhat arbitrary'),https://doi.org/10.1080/02670836.2015.1121017
+D_H_X80_LOWV,1.54e-06,cm2/s,reported,cheng2023,value,"H diffusion coefficient, X80 with 0.03 wt% V (Abstract)",https://doi.org/10.1080/03019233.2022.2103781
+D_H_X80_HIGHV,9.97e-07,cm2/s,reported,cheng2023,value,"H diffusion coefficient, X80 with 0.14 wt% V (Abstract)",https://doi.org/10.1080/03019233.2022.2103781
+ABEL_NOBLE_B,1.584e-05,m3/mol,reported,sanmarchi2007,value,"H2 co-volume b = 15.84 cm3/mol; fit range 223-473 K, P < 200 MPa",https://doi.org/10.1016/j.ijhydene.2006.05.008
+F_REF_MPA,106.0,MPa,reported,harris2025,value,pressure at which f_ref is evaluated in the (f/f_ref)^1/2 scaling (ASME CC 2938 basis),https://doi.org/10.1177/09506608251338698
+SIEVERTS_EXPONENT,0.5,-,reported,callister2018,value,"C_H proportional to p_H2^(1/2) (Eq. 5.16a, Design Problem 5.D1)",https://www.wiley.com/en-us/Materials+Science+and+Engineering%3A+An+Introduction%2C+10th+Edition-p-9781119405498
+T_SERVICE,298.15,K,model_estimate,gmehling2019,qualitative,assumed ambient pipeline temperature; equals the Table 7.2 reference temperature,https://www.wiley-vch.de/en/areas-interest/engineering/chemical-biochemical-engineering-10cg/process-engineering-10cg1/chemical-thermodynamics-for-process-simulation-978-3-527-34325-6
+EPS_WATER,78.54,-,reported,gmehling2019,value,water relative permittivity at 298.15 K (Table 7.2),https://www.wiley-vch.de/en/areas-interest/engineering/chemical-biochemical-engineering-10cg/process-engineering-10cg1/chemical-thermodynamics-for-process-simulation-978-3-527-34325-6
+SMYS_X52,360.0,MPa,standard,api5l,value,"SMYS L360/X52 = 360 MPa (52,200 psi), Tables 6-7",https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l
+SMYS_X65,450.0,MPa,standard,api5l,value,"SMYS L450/X65 = 450 MPa (65,300 psi), Tables 6-7",https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l
+SMYS_X70,485.0,MPa,standard,api5l,value,"SMYS L485/X70 = 485 MPa (70,300 psi), Tables 6-7",https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l
+SMYS_X80,555.0,MPa,standard,api5l,value,"SMYS L555/X80 = 555 MPa (80,500 psi), PSL 2 only, Table 7",https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l
+PIPE_OD_MM,457.0,mm,model_estimate,api5l,qualitative,NPS 18 outside diameter (457 mm) used in the Barlow hoop stress; choice of size is ours,https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l
+YS_SUBCRIT_ONSET,586.0,MPa,reported,harris2025,value,"subcritical cracking in H2 for yield strength > 586 MPa (Loginow & Phelps 1975, as reviewed by Harris & Somerday)",https://doi.org/10.1177/09506608251338698
+INHIB_MAX_EFF,0.97,fraction,reported,ma2024,value,"max inhibition efficiency at 500 mg/L ionic-liquid inhibitor, X80, CO2-saturated (Abstract)",https://doi.org/10.1177/02670836241237682
+MU_WET_COEFF,0.24,eV,model_estimate,callister2018,qualitative,extra H chemical potential from water reduction in a condensed film,https://www.wiley.com/en-us/Materials+Science+and+Engineering%3A+An+Introduction%2C+10th+Edition-p-9781119405498
+TRAP_SOLV_COEFF,0.3,eV,model_estimate,laureys2020,qualitative,trap stabilisation by wet (electrochemical) charging,https://doi.org/10.1080/02670836.2020.1783618
+LINER_TRAP_COUPLING,1.42,eV,model_estimate,zeng2026,qualitative,"shell raises the energy of the steel-side site; Zeng reports a proton-permeable shell, not this coupling",https://doi.org/10.1021/acsnano.6c05450
+J_TAFEL_BASE,0.08,eV,model_estimate,zeng2026,qualitative,recombination coupling without Se shell; not in Zeng,https://doi.org/10.1021/acsnano.6c05450
+J_TAFEL_SE,0.48,eV,model_estimate,zeng2026,qualitative,added recombination coupling at volcano peak; trend from Zeng's Tafel-step kinetics,https://doi.org/10.1021/acsnano.6c05450
+T_INGRESS,0.26,eV,model_estimate,wan2025,qualitative,surface->trap hopping amplitude,https://doi.org/10.1177/1478422X241304217
+T_INGRESS_SHELL_BLOCK,0.72,fraction,model_estimate,wan2025,qualitative,fractional hopping suppression by the shell; Wan shows surface films lower permeation,https://doi.org/10.1177/1478422X241304217
+CO_POISON_DG,0.42,eV,model_estimate,zeng2026,qualitative,H* destabilisation per unit CO coverage; not in Zeng,https://doi.org/10.1021/acsnano.6c05450
+CO_SHELL_RELIEF,0.75,fraction,model_estimate,zeng2026,qualitative,fraction of CO poisoning removed at volcano peak; trend from Fig. 8f,https://doi.org/10.1021/acsnano.6c05450
+H2S_K_PPM,10.0,ppm,model_estimate,zhou2020,qualitative,half-coverage H2S level for recombination poisoning,https://doi.org/10.1080/1478422X.2020.1737384
+INHIB_K_MGL,100.0,mg/L,model_estimate,ma2024,qualitative,Langmuir half-coverage dose; Ma report non-monotonic behaviour with dose,https://doi.org/10.1177/02670836241237682

@@ -18,8 +18,8 @@
         "pr_auc": 0.6105
       },
       "GBDT | macro + physics": {
-        "roc_auc": 0.7984,
-        "pr_auc": 0.6854
+        "roc_auc": 0.7974,
+        "pr_auc": 0.6855
       }
     },
     "y_null": {
@@ -37,52 +37,52 @@
         "pr_auc": 0.5172
       },
       "GBDT | macro + physics": {
-        "roc_auc": 0.6083,
-        "pr_auc": 0.5201
+        "roc_auc": 0.6036,
+        "pr_auc": 0.5184
       }
     }
   },
   "fleet_risk_pct": {
     "X80, no Se shell (x=0)": {
       "Dry H2": {
-        "generator": 77.7,
-        "gbdt": 81.8
+        "generator": 77.9,
+        "gbdt": 80.7
       },
       "Humid film": {
-        "generator": 85.2,
-        "gbdt": 77.6
+        "generator": 85.4,
+        "gbdt": 77.3
       },
       "Wet": {
-        "generator": 85.3,
-        "gbdt": 69.5
+        "generator": 85.5,
+        "gbdt": 72.7
       }
     },
     "X80 + Se1 liner": {
       "Dry H2": {
         "generator": 4.6,
-        "gbdt": 9.6
+        "gbdt": 9.9
       },
       "Humid film": {
         "generator": 6.9,
-        "gbdt": 12.5
+        "gbdt": 13.1
       },
       "Wet": {
         "generator": 7.0,
-        "gbdt": 11.0
+        "gbdt": 12.3
       }
     },
     "Se1 + inhibitor 500 mg/L": {
       "Dry H2": {
         "generator": 4.4,
-        "gbdt": 10.7
+        "gbdt": 10.4
       },
       "Humid film": {
         "generator": 6.4,
-        "gbdt": 12.8
+        "gbdt": 12.9
       },
       "Wet": {
         "generator": 6.5,
-        "gbdt": 11.3
+        "gbdt": 12.0
       }
     }
   }
