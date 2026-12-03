@@ -1,25 +1,71 @@
-# SolvPipe-Q (`AmorphSkin-Q`): Quantum-Classical Hydrogen Pipeline Resilience
+# AmorphSkin-Q
 
-**2026 qBraid Quantum Applications Hackathon — Track 2: Resilient Pipes (GTI)**
+A 3-qubit model of a PtNi-Se_x amorphous-shell liner, used as a hydrogen-recombination catalyst on the inner wall of steel H2 pipelines, coupled to a synthetic failure-risk benchmark.
 
-## Overview
-`AmorphSkin-Q` couples a **3-qubit solvation-screened Pauli Hamiltonian** with a **leak-free PCA + Gradient Boosted failure model** to predict and suppress hydrogen-enhanced decohesion (HEDE) and vacancy trapping in H2-blended steel transmission pipelines (API 5L X52–X80):
-- **Nanochemical Mechanism:** Models a 0.7 nm amorphous chalcogenide (`PtNiSe_x`) liner whose p-d orbital hybridization shifts surface H* binding (-0.35 -> -0.04 eV), accelerates 30 mV/dec Tafel H*+H* recombination (`IXX + IYY`), raises metal-vacancy formation energy (0.6 -> 1.5 eV), and weakens CO* poisoning (Zeng et al., *ACS Nano* 2026), combined with bidentate `-OCH2-` inhibitor tuning (Zhang et al., *JACS* 2025) and Born continuum dielectric screening (`eps_r = 1.0 -> 78.4`).
-- **Key Physics Result:** Optimal `Se1` (`x=1.0`) cuts wet subsurface H vacancy occupancy from `0.7836` to `0.0138` (**56.8x Permeation Reduction Factor**, 98.2% ingress suppression).
-- **5-Fold Stratified ML Benchmark (`n=240` segments):**
-  - Classical Logistic (Macro Only): ROC-AUC = `0.8051`
-  - Hybrid Logistic (Macro + 3-Qubit PCA): ROC-AUC = `0.8509`
-  - Classical GBDT (Macro Only): ROC-AUC = `0.8051`
-  - Hybrid GBDT (Macro + 3-Qubit PCA): ROC-AUC = `0.841`
+Every physical parameter is stored in `src/literature.py` with its value, unit, source, kind and a note. Running `python -m src.literature` writes `data/parameter_provenance.csv`.
 
-## Verified qBraid Cloud Job IDs (`qBraid-SDK v0.13.1`)
-- **Multi-Backend Verification (`COMPLETED`):**
-  - CPU Statevector (`qir-sv`): `qbraid:qbraid:sim:qir-sv-7d9a-qjob-6b09b0d61cb75925982bd8d8`, `qbraid:qbraid:sim:qir-sv-7d9a-qjob-6b09b1cc1cb75925982bdaa3`
-  - NVIDIA GH200 GPU (`gpu-sv`): `qbraid:qbraid:sim:gpu-sv-7d9a-qjob-6b09b6451cb75925982be7a8`
-  - IonQ Forte-1 Noise Sim (`ionq:ionq:sim:simulator`): `ionq:ionq:sim:simulator-7d9a-qjob-6b09b87d1cb75925982bf27d`
-- **3-Qubit OpenQASM 3 VQE Basis Circuits (`ionq:ionq:sim:simulator`, Forte-1 noise):**
-  - `Bare_Wet` (Z/X/Y): `...6b101491cfa2bca91200d151`, `...6b101492cfa2bca91200d154`, `...6b101493cfa2bca91200d15b`
-  - `Se05_Wet` (Z/X/Y): `...6b101496cfa2bca91200d162`, `...6b101496cfa2bca91200d166`, `...6b101497cfa2bca91200d169`
-  - `Se1_Wet` (Z/X/Y): `...6b10149acfa2bca91200d175`, `...6b10149acfa2bca91200d178`, `...6b10149bcfa2bca91200d17c`
-  - `Se2_Wet` (Z/X/Y): `...6b10149ecfa2bca91200d184`, `...6b10149ecfa2bca91200d187`, `...6b10149fcfa2bca91200d18b`
-  *(Full IDs in `data/vqe_validation_jobs.json` and `data/submitted_jobs.json`.)*
+## Run (from repo root)
+
+```bash
+pip install -r requirements.txt
+python -m src.literature     # parameter table -> data/parameter_provenance.csv
+python -m src.hamiltonian    # fig1: volcano + trap-type bars
+python -m src.quantum_vqe    # fig2 + data/vqe_validation_offline.json (local simulation)
+python -m src.failure_ml     # fig3 + data/pipeline_benchmark_metrics.json (synthetic)
+# optional, needs QBRAID_API_KEY: see src/qbraid_runner.py
+```
+
+## Model in one screen
+
+Qubits (Qiskit little-endian 'q2 q1 q0'): q0, q1 = adjacent H* sites on the liner surface (Tafel recombination partners, H*+H* -> H2); q2 = H in a steel trap (P_ingress, the embrittlement precursor).
+
+- Gas-side chemical potential: μ_gas = ½ kT ln f_H2. The fugacity f uses the Abel-Noble equation, f = p·exp(bp/RT) with b = 15.84 cm³/mol (San Marchi & Somerday). The ½ is the Sieverts exponent (Callister Eq. 5.16a).
+- Surface level: e0 = ΔG_H*(x) + CO poisoning − μ. ΔG_H* runs from −0.35 eV (PtNi) to −0.04 eV (PtNi-Se), from Zeng 2026, Fig. 6h.
+- Wet film: μ gets an extra 0.24·f_solv·(1 + 0.48φ) term. The 0.48 is the fractional drop in the water-dissociation barrier (0.50 → 0.26 eV; Zeng, Fig. 6i). ε_r comes from the dew margin, up to ε_water = 78.4.
+- Trap level: e2 = −E_b(trap) − 0.30·f_solv − μ + 1.42φ + 0.45θ_mod. E_b is taken from measured steel trap energies (Laureys 2020; Findley 2015). The default trap is the dislocation core (58 kJ/mol).
+- Couplings: the Tafel recombination J rises with the Se volcano factor φ and is scaled by (1 − θ_H2S), because H2S is a recombination poison (Callister; Findley). Ingress hopping is suppressed by the shell.
+- Observables come from exact diagonalization: P_ingress (trap occupancy), C_tafel and ΔE_solv.
+
+## Key outputs (current run)
+
+| Point | Shell (nm) | E0 (eV) | P_ingress |
+|---|---|---|---|
+| x = 0 (PtNi energetics, no Se shell) | 0.00 | −1.753 | 0.734 |
+| Se0.5 | 0.40 | −1.012 | 0.053 |
+| Se1 | 0.70 | −1.033 | 0.013 |
+| Se2 (extrapolated) | 1.30 | −1.018 | 0.099 |
+
+- VQE (statevector) matches exact diagonalization to about 1e-11 eV at all four points.
+- Physics-driven labels: adding the physics features lifts ROC-AUC only a little (logistic regression 0.788 → 0.799; GBDT 0.777 → 0.798).
+- Null test (macro-only labels): no lift, as expected (about 0.60–0.66).
+- What-if for X80 at 30% H2: the generator gives 78–85% risk without the Se shell, compared with 4–7% with an Se1 liner. A 500 mg/L inhibitor lowers risk slightly on top of the liner.
+- The GBDT does not reproduce the trend with wetness when there is no shell (it predicts falling risk). This is an extrapolation failure of the tree model, which is why figure 3 shows the generator's truth as bars and the model's predictions as diamonds.
+
+## Parameter kinds
+
+| Kind | Count | Examples |
+|---|---|---|
+| reported | 30 | ΔG_H*, barriers, d-band, shell thickness, U_Ni = 6.4 eV (Zeng); trap energies (Laureys, Findley); D_H in X80 (Cheng); f_ref 106 MPa, 586 MPa yield onset (Harris & Somerday); Abel-Noble b; ε_water; 97% inhibitor efficiency (Ma) |
+| derived | 3 | ΔG_H* shift 0.31 eV, d-band shift −0.122 eV, barrier reduction 0.48 |
+| standard | 4 | API 5L SMYS: X52 359, X65 448, X70 483, X80 552 MPa |
+| model_estimate | 13 | MU_WET_COEFF 0.24, TRAP_SOLV_COEFF 0.30, LINER_TRAP_COUPLING 1.42, J_TAFEL 0.08/0.48, T_INGRESS 0.26, shell block 0.72, CO terms, H2S_K 10 ppm, INHIB_K 100 mg/L, pipe OD 457 mm, T = 298.15 K |
+
+The model_estimate values are tuning choices. The literature fixes the direction of each effect, not its magnitude.
+
+## What this is and is not
+
+- The 3-qubit Hamiltonian is a minimal lattice-gas/Ising-type model parameterized from DFT numbers. It is not an ab initio electronic-structure calculation. The classical baseline it points to is Zeng's PBE+U (U_Ni = 6.4 eV) + D3 (recorded in the VQE manifest).
+- Zeng's ΔG_H* values are for Pt sites on PtNi(-Se) nanowires in electrolyte. Transferring them to a gas-pipeline liner is a hypothesis.
+- The failure dataset is synthetic. No PHMSA or field data is used. The coefficients in the label generator are model estimates, and the hoop-stress, fugacity and yield-strength terms follow the literature in form.
+- Se2 (x > 1) is extrapolated. Zeng reports shell thickness only for Se0.5 and Se1.
+- Shell-thickness values are reported. Vacancy-formation energies are described only qualitatively in Zeng and are not used numerically.
+- The IonQ job IDs in the manifest are only for jobs that were submitted separately. The figure-2 data are local simulations.
+
+## Files
+
+- `src/literature.py`: references, parameter table, trap library
+- `src/hamiltonian.py`: Hamiltonian, fugacity, solvation and fig1
+- `src/quantum_vqe.py`: VQE, readout mitigation, manifest and fig2
+- `src/failure_ml.py`: synthetic benchmark, null test, what-if and fig3
+- `src/qbraid_runner.py`: hardware submission through qBraid
+- `REFERENCES.md`: full citations with URLs

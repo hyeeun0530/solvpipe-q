@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn==1.9.1
+qiskit==2.6.2
+qbraid==0.13.1
